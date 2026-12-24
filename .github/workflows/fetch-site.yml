@@ -1,0 +1,21 @@
+name: Fetch site
+on:
+  push:
+    paths: [".github/workflows/fetch-site.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL https://brain-paints.netlify.app/site.txt -o index.html
+          echo "c86526897af04520e38cbb41ccae515f51963a2f80aa207ca3f37b4f7cbea4a6  index.html" | sha256sum -c
+          touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html .nojekyll
+          git commit -m "Add website"
+          git push
