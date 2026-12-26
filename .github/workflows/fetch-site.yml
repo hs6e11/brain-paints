@@ -12,7 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           curl -fsSL https://brain-paints.netlify.app/site.txt -o index.html
-          echo "07e981714eea6a2e4f0be45d0abdd13d46d81a7e14b35a62267c5b9247e59cac  index.html" | sha256sum -c
+          echo "b240aaa29e2cb8c0cd2a353f479e714487e3dcc8372e15a22f98e71943e9e5c8  index.html" | sha256sum -c
           touch .nojekyll
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
